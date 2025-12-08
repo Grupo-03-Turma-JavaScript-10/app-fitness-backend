@@ -1,98 +1,423 @@
+# 🏋️ App Fitness - Backend
+
 <p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+  <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS"/>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/TypeORM-FE0803?style=for-the-badge&logo=typeorm&logoColor=white" alt="TypeORM"/>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 📋 Sobre o Projeto
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+API Backend desenvolvida para um aplicativo de fitness, criado durante o **Bootcamp Fullstack da Generation Brasil**. Nesta etapa inicial do projeto, foi implementada a entidade **Usuário** com um CRUD completo, seguindo as melhores práticas de desenvolvimento com NestJS.
+
+O objetivo principal é permitir o gerenciamento de usuários do aplicativo fitness, armazenando informações essenciais como nome, idade, peso e altura.
+
+---
+
+## 👥 Equipe de Desenvolvimento
+
+| Nome               | Papel         |
+| ------------------ | ------------- |
+| **Mamadou Diagne** | Product Owner |
+| **Nicolas Donada** | Tester        |
+| **Ana Silva**      | Developer     |
+| **Andrey Rosa**    | Developer     |
+| **Marcos Rosa**    | Developer     |
+| **Aiyra Johann**   | Developer     |
+| **Nathália Lima**  | Developer     |
+
+---
+
+## 🚀 Tecnologias Utilizadas
+
+- **[NestJS](https://nestjs.com/)** - Framework Node.js para construção de aplicações server-side eficientes e escaláveis
+- **[TypeScript](https://www.typescriptlang.org/)** - Superset JavaScript com tipagem estática
+- **[TypeORM](https://typeorm.io/)** - ORM para TypeScript e JavaScript
+- **[MySQL](https://www.mysql.com/)** - Sistema de gerenciamento de banco de dados relacional
+- **[class-validator](https://github.com/typestack/class-validator)** - Validação de dados baseada em decorators
+- **[class-transformer](https://github.com/typestack/class-transformer)** - Transformação de objetos
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+app-fitness-backend/
+├── src/
+│   ├── usuario/
+│   │   ├── controller/
+│   │   │   └── usuario.controller.ts    # Controlador com os endpoints
+│   │   ├── entities/
+│   │   │   └── usuario.entity.ts        # Entidade do usuário
+│   │   ├── services/
+│   │   │   └── usuario.service.ts       # Lógica de negócio
+│   │   └── usuario.module.ts            # Módulo do usuário
+│   ├── app.module.ts                    # Módulo principal da aplicação
+│   └── main.ts                          # Ponto de entrada da aplicação
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+---
+
+## 🗃️ Modelo de Dados
+
+### Entidade: Usuario
+
+| Campo    | Tipo   | Descrição                         | Validação                        |
+| -------- | ------ | --------------------------------- | -------------------------------- |
+| `id`     | number | Identificador único (auto-gerado) | Primary Key                      |
+| `nome`   | string | Nome do usuário                   | Obrigatório, máx. 100 caracteres |
+| `idade`  | number | Idade do usuário                  | Obrigatório                      |
+| `peso`   | number | Peso do usuário (kg)              | Obrigatório                      |
+| `altura` | number | Altura do usuário (cm)            | Obrigatório                      |
+
+---
+
+## 🔌 Endpoints da API
+
+A API está disponível na porta **4000** por padrão.
+
+**Base URL:** `http://localhost:4000`
+
+### Usuários (`/usuarios`)
+
+| Método   | Endpoint               | Descrição                   | Status Code    |
+| -------- | ---------------------- | --------------------------- | -------------- |
+| `GET`    | `/usuarios`            | Listar todos os usuários    | 200 OK         |
+| `GET`    | `/usuarios/:id`        | Buscar usuário por ID       | 200 OK         |
+| `GET`    | `/usuarios/nome/:nome` | Buscar usuários por nome    | 200 OK         |
+| `POST`   | `/usuarios`            | Criar novo usuário          | 201 Created    |
+| `PUT`    | `/usuarios`            | Atualizar usuário existente | 200 OK         |
+| `DELETE` | `/usuarios/:id`        | Deletar usuário por ID      | 204 No Content |
+
+---
+
+### 📖 Detalhamento dos Endpoints
+
+#### 1. Listar Todos os Usuários
+
+```http
+GET /usuarios
+```
+
+**Resposta de Sucesso (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "nome": "João Silva",
+    "idade": 25,
+    "peso": 75,
+    "altura": 180
+  },
+  {
+    "id": 2,
+    "nome": "Maria Santos",
+    "idade": 30,
+    "peso": 60,
+    "altura": 165
+  }
+]
+```
+
+---
+
+#### 2. Buscar Usuário por ID
+
+```http
+GET /usuarios/:id
+```
+
+**Parâmetros de Rota:**
+| Parâmetro | Tipo | Descrição |
+|-----------|------|-----------|
+| `id` | number | ID do usuário |
+
+**Resposta de Sucesso (200 OK):**
+
+```json
+{
+  "id": 1,
+  "nome": "João Silva",
+  "idade": 25,
+  "peso": 75,
+  "altura": 180
+}
+```
+
+**Resposta de Erro (404 Not Found):**
+
+```json
+{
+  "statusCode": 404,
+  "message": "Usuário não encontrado"
+}
+```
+
+---
+
+#### 3. Buscar Usuários por Nome
+
+```http
+GET /usuarios/nome/:nome
+```
+
+**Parâmetros de Rota:**
+| Parâmetro | Tipo | Descrição |
+|-----------|------|-----------|
+| `nome` | string | Nome (ou parte do nome) do usuário |
+
+**Resposta de Sucesso (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "nome": "João Silva",
+    "idade": 25,
+    "peso": 75,
+    "altura": 180
+  }
+]
+```
+
+---
+
+#### 4. Criar Novo Usuário
+
+```http
+POST /usuarios
+```
+
+**Corpo da Requisição:**
+
+```json
+{
+  "nome": "João Silva",
+  "idade": 25,
+  "peso": 75,
+  "altura": 180
+}
+```
+
+**Resposta de Sucesso (201 Created):**
+
+```json
+{
+  "id": 1,
+  "nome": "João Silva",
+  "idade": 25,
+  "peso": 75,
+  "altura": 180
+}
+```
+
+---
+
+#### 5. Atualizar Usuário
+
+```http
+PUT /usuarios
+```
+
+**Corpo da Requisição:**
+
+```json
+{
+  "id": 1,
+  "nome": "João Silva Atualizado",
+  "idade": 26,
+  "peso": 78,
+  "altura": 180
+}
+```
+
+**Resposta de Sucesso (200 OK):**
+
+```json
+{
+  "id": 1,
+  "nome": "João Silva Atualizado",
+  "idade": 26,
+  "peso": 78,
+  "altura": 180
+}
+```
+
+**Resposta de Erro (404 Not Found):**
+
+```json
+{
+  "statusCode": 404,
+  "message": "Usuário não encontrado"
+}
+```
+
+---
+
+#### 6. Deletar Usuário
+
+```http
+DELETE /usuarios/:id
+```
+
+**Parâmetros de Rota:**
+| Parâmetro | Tipo | Descrição |
+|-----------|------|-----------|
+| `id` | number | ID do usuário |
+
+**Resposta de Sucesso:** `204 No Content`
+
+**Resposta de Erro (404 Not Found):**
+
+```json
+{
+  "statusCode": 404,
+  "message": "Usuário não encontrado"
+}
+```
+
+---
+
+## ⚙️ Instalação e Configuração
+
+### Pré-requisitos
+
+- **Node.js** (versão 18 ou superior)
+- **npm** ou **yarn**
+- **MySQL** (versão 8.0 ou superior)
+
+### 1. Clone o Repositório
+
+```bash
+git clone https://github.com/Grupo-03-Turma-JavaScript-10/app-fitness-backend.git
+cd app-fitness-backend
+```
+
+### 2. Instale as Dependências
+
+```bash
+npm install
+```
+
+### 3. Configure o Banco de Dados
+
+Crie o banco de dados MySQL:
+
+```sql
+CREATE DATABASE db_app_fitness;
+```
+
+> **Nota:** A configuração padrão do banco de dados está em `src/app.module.ts`. Ajuste as credenciais conforme necessário:
+>
+> - **Host:** localhost
+> - **Porta:** 3306
+> - **Usuário:** root
+> - **Senha:** root
+> - **Database:** db_app_fitness
+
+### 4. Execute a Aplicação
+
+**Modo de Desenvolvimento:**
+
+```bash
+npm run start:dev
+```
+
+**Modo de Produção:**
+
+```bash
+npm run build
+npm run start:prod
+```
+
+A aplicação estará disponível em: `http://localhost:4000`
+
+---
+
+## 📦 Dependências do Projeto
+
+### Dependências de Produção
+
+```bash
+npm install --save @nestjs/typeorm typeorm mysql2
+npm install --save class-validator class-transformer
+```
+
+| Pacote                     | Versão  | Descrição                             |
+| -------------------------- | ------- | ------------------------------------- |
+| `@nestjs/common`           | ^11.0.1 | Módulos e decorators comuns do NestJS |
+| `@nestjs/core`             | ^11.0.1 | Core do framework NestJS              |
+| `@nestjs/platform-express` | ^11.0.1 | Adaptador Express para NestJS         |
+| `@nestjs/typeorm`          | ^11.0.0 | Integração TypeORM com NestJS         |
+| `typeorm`                  | ^0.3.28 | ORM para TypeScript                   |
+| `mysql2`                   | ^3.15.3 | Driver MySQL para Node.js             |
+| `class-validator`          | ^0.14.3 | Validação de dados com decorators     |
+| `class-transformer`        | ^0.5.1  | Transformação de objetos              |
+| `reflect-metadata`         | ^0.2.2  | Polyfill para Metadata Reflection API |
+| `rxjs`                     | ^7.8.1  | Biblioteca para programação reativa   |
+
+---
+
+## 🧪 Scripts Disponíveis
+
+| Script        | Comando               | Descrição                                      |
+| ------------- | --------------------- | ---------------------------------------------- |
+| `start`       | `npm run start`       | Inicia a aplicação                             |
+| `start:dev`   | `npm run start:dev`   | Inicia em modo de desenvolvimento (hot-reload) |
+| `start:debug` | `npm run start:debug` | Inicia em modo debug                           |
+| `start:prod`  | `npm run start:prod`  | Inicia em modo de produção                     |
+| `build`       | `npm run build`       | Compila o projeto                              |
+| `lint`        | `npm run lint`        | Executa o linter (ESLint)                      |
+| `test`        | `npm run test`        | Executa os testes                              |
+| `format`      | `npm run format`      | Formata o código (Prettier)                    |
+
+---
+
+## 🔍 Testando a API
+
+Você pode testar os endpoints utilizando ferramentas como:
+
+- **[Insomnia](https://insomnia.rest/)**
+- **[Postman](https://www.postman.com/)**
+- **[Thunder Client](https://www.thunderclient.com/)** (extensão VS Code)
+
+### Exemplo de Requisição com cURL
+
+**Criar um usuário:**
+
+```bash
+curl -X POST http://localhost:4000/usuarios \
+  -H "Content-Type: application/json" \
+  -d '{"nome": "João Silva", "idade": 25, "peso": 75, "altura": 180}'
+```
+
+**Listar todos os usuários:**
+
+```bash
+curl http://localhost:4000/usuarios
+```
+
+---
+
+## 📚 Referências
+
+- [Documentação Oficial NestJS](https://docs.nestjs.com/)
+- [Documentação TypeORM](https://typeorm.io/)
+- [Generation Brasil](https://brazil.generation.org/)
+
+---
+
+## 📝 Licença
+
+Este projeto foi desenvolvido para fins educacionais durante o Bootcamp Fullstack da Generation Brasil.
+
+---
+
+<p align="center">
+  Desenvolvido com 💚 pelo <strong> Grupo 3</strong> - Generation Brasil
 </p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
-```bash
-$ npm install
-```
-
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
