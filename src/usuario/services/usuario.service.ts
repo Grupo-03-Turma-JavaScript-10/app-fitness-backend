@@ -2,6 +2,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Usuario } from "../entities/usuario.entity";
 import { ILike, Repository } from "typeorm";
 import { HttpException, HttpStatus } from "@nestjs/common";
+import { DeleteResult } from "typeorm/browser";
 
 export class UsuarioService {
     constructor(
@@ -37,5 +38,10 @@ export class UsuarioService {
         return await this.usuarioRepository.find({
             where:{nome: ILike(`${nome}`)}
         })
+    }
+
+    async delete(id: number): Promise<DeleteResult>{
+        await this.findById(id);
+        return this.usuarioRepository.delete(id);
     }
 }
