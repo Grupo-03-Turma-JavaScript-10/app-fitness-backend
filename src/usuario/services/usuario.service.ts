@@ -1,14 +1,14 @@
 import { InjectRepository } from "@nestjs/typeorm";
 import { Usuario } from "../entities/usuario.entity";
 import { ILike, Repository } from "typeorm";
-import { HttpException, HttpStatus } from "@nestjs/common";
+import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { DeleteResult } from "typeorm/browser";
 
+@Injectable()
 export class UsuarioService {
     constructor(
         @InjectRepository(Usuario)
-        private usuarioRepository: Repository<Usuario>,
-        private usuarioService: UsuarioService,
+        private usuarioRepository: Repository<Usuario>
     ){}
 
     async findAll(): Promise<Usuario[]>{
