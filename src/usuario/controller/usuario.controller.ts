@@ -40,7 +40,6 @@ export class UsuarioController {
     @Delete('/:id')
     @HttpCode(HttpStatus.NO_CONTENT)
     delete(@Param('id') id: number) {
-        this.usuarioService.delete(id);
-
+        return this.usuarioService.delete(id);
     }
 }
