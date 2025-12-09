@@ -1,8 +1,7 @@
 import { InjectRepository } from "@nestjs/typeorm";
 import { Usuario } from "../entities/usuario.entity";
-import { ILike, Repository } from "typeorm";
+import { ILike, Repository, DeleteResult } from "typeorm";
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { DeleteResult } from "typeorm/browser";
 
 @Injectable()
 export class UsuarioService {
